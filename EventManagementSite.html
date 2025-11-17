@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #5a6fd8;
+        }
+
+        .nav-btn.active {
+            background: #764ba2;
+        }
+
+        .section {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-container {
+            background: #f8f9ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border: 2px dashed #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 8px 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #5a6fd8;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .action-buttons {
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #667eea;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .badge.host {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge.guest {
+            background-color: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .badge.free {
+            background-color: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .badge.taken {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .programme-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .programme-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .programme-details {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .capacity-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .capacity-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #2196f3);
+            transition: width 0.3s ease;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: #28a745;
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 8px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎫 Event Management System</h1>
+            <p>Manage programmes, participants, and passes efficiently</p>
+        </div>
+
+        <div class="stats" id="statsContainer">
+            <!-- Stats will be populated by JavaScript -->
+        </div>
+
+        <div class="nav">
+            <button class="nav-btn active" onclick="showSection('dashboard')">Dashboard</button>
+            <button class="nav-btn" onclick="showSection('people')">People</button>
+            <button class="nav-btn" onclick="showSection('programmes')">Programmes</button>
+            <button class="nav-btn" onclick="showSection('participants')">Participants</button>
+            <button class="nav-btn" onclick="showSection('passes')">Passes</button>
+            <button class="nav-btn" onclick="showSection('allocations')">Seat Allocations</button>
+        </div>
+
+        <div id="dashboard" class="section active">
+            <h2>📊 Dashboard</h2>
+            <div id="programmeCards">
+                <!-- Programme cards will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div id="people" class="section">
+            <h2>👥 People Management</h2>
+            
+            <div class="form-container">
+                <h3>➕ Add New Person</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="personName">Name</label>
+                        <input type="text" id="personName" placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="personEmail">Email</label>
+                        <input type="email" id="personEmail" placeholder="Enter email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="personRole">Role</label>
+                        <select id="personRole">
+                            <option value="Guest">Guest</option>
+                            <option value="Host">Host</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-success" onclick="addPerson()">Add Person</button>
+                <button class="btn" onclick="clearPersonForm()">Clear Form</button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-danger" onclick="clearAllPeople()">Clear All People</button>
+                <button class="btn" onclick="generateSamplePeople()">Generate Sample Data</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="peopleTable">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="programmes" class="section">
+            <h2>🎭 Programmes</h2>
+            
+            <div class="form-container">
+                <h3>➕ Add New Programme</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="programmeTitle">Title</label>
+                        <input type="text" id="programmeTitle" placeholder="Enter programme title">
+                    </div>
+                    <div class="form-group">
+                        <label for="programmeSchedule">Schedule</label>
+                        <input type="datetime-local" id="programmeSchedule">
+                    </div>
+                    <div class="form-group">
+                        <label for="programmeLocation">Location</label>
+                        <input type="text" id="programmeLocation" placeholder="Enter location">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="programmeCapacity">Capacity</label>
+                        <input type="number" id="programmeCapacity" placeholder="Enter capacity" min="1" max="1000">
+                    </div>
+                    <div class="form-group">
+                        <label for="programmeCategory">Category</label>
+                        <select id="programmeCategory">
+                            <option value="Tech">Tech</option>
+                            <option value="Music">Music</option>
+                            <option value="Business">Business</option>
+                            <option value="Arts">Arts</option>
+                            <option value="Culinary">Culinary</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Education">Education</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="programmeHost">Host</label>
+                        <select id="programmeHost">
+                            <option value="">Select a host</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-success" onclick="addProgramme()">Add Programme</button>
+                <button class="btn" onclick="clearProgrammeForm()">Clear Form</button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-danger" onclick="clearAllProgrammes()">Clear All Programmes</button>
+                <button class="btn" onclick="generateSampleProgrammes()">Generate Sample Data</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Schedule</th>
+                        <th>Location</th>
+                        <th>Capacity</th>
+                        <th>Category</th>
+                        <th>Host</th>
+                        <th>Available Seats</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="programmesTable">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="participants" class="section">
+            <h2>🎟️ Participants</h2>
+            
+            <div class="form-container">
+                <h3>➕ Add New Participant</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="participantGuest">Guest</label>
+                        <select id="participantGuest">
+                            <option value="">Select a guest</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="participantProgramme">Programme</label>
+                        <select id="participantProgramme">
+                            <option value="">Select a programme</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="participantSeat">Seat Code</label>
+                        <input type="text" id="participantSeat" placeholder="e.g., S01" pattern="S[0-9]{2}">
+                    </div>
+                </div>
+                <button class="btn btn-success" onclick="addParticipant()">Add Participant</button>
+                <button class="btn" onclick="clearParticipantForm()">Clear Form</button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-danger" onclick="clearAllParticipants()">Clear All Participants</button>
+                <button class="btn" onclick="generateSampleParticipants()">Generate Sample Data</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Guest Name</th>
+                        <th>Programme</th>
+                        <th>Seat Code</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="participantsTable">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="passes" class="section">
+            <h2>🎫 Passes</h2>
+            
+            <div class="action-buttons">
+                <button class="btn btn-success" onclick="generatePassesFromParticipants()">Generate Passes for All Participants</button>
+                <button class="btn btn-danger" onclick="clearAllPasses()">Clear All Passes</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pass ID</th>
+                        <th>Pass Code</th>
+                        <th>Guest Name</th>
+                        <th>Programme</th>
+                        <th>Issued On</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="passesTable">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="allocations" class="section">
+            <h2>💺 Seat Allocations</h2>
+            
+            <div class="action-buttons">
+                <button class="btn" onclick="refreshAllocations()">Refresh Allocations</button>
+                <button class="btn btn-success" onclick="autoAllocateSeats()">Auto-Allocate Available Seats</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Allocation ID</th>
+                        <th>Programme</th>
+                        <th>Seat Code</th>
+                        <th>Status</th>
+                        <th>Assigned To</th>
+                    </tr>
+                </thead>
+                <tbody id="allocationsTable">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Sample data that would come from your Oracle database
+        let sampleData = {
+            people: [
+                {id: 1, name: 'Dev Sharma', email: 'dev@host.com', role: 'Host'},
+                {id: 2, name: 'Nina Mehta', email: 'nina@guest.com', role: 'Guest'},
+                {id: 3, name: 'Aarav Kapoor', email: 'aarav@guest.com', role: 'Guest'},
+                {id: 4, name: 'Priya Singh', email: 'priya@host.com', role: 'Host'},
+                {id: 5, name: 'Rahul Gupta', email: 'rahul@guest.com', role: 'Guest'},
+                {id: 6, name: 'Anita Das', email: 'anita@guest.com', role: 'Guest'},
+                {id: 7, name: 'Vikram Patel', email: 'vikram@guest.com', role: 'Guest'},
+                {id: 8, name: 'Sneha Reddy', email: 'sneha@host.com', role: 'Host'}
+            ],
+            programmes: [
+                {id: 1, title: 'AI Symposium', schedule: '2025-08-01T10:00', location: 'Auditorium A', capacity: 50, category: 'Tech', hostId: 1, enrolled: 35},
+                {id: 2, title: 'Jazz Night', schedule: '2025-08-01T18:00', location: 'Auditorium B', capacity: 30, category: 'Music', hostId: 4, enrolled: 28},
+                {id: 3, title: 'Digital Marketing Workshop', schedule: '2025-08-02T14:00', location: 'Conference Room C', capacity: 25, category: 'Business', hostId: 8, enrolled: 15},
+                {id: 4, title: 'Photography Masterclass', schedule: '2025-08-03T09:00', location: 'Studio D', capacity: 20, category: 'Arts', hostId: 1, enrolled: 20},
+                {id: 5, title: 'Cooking Show', schedule: '2025-08-03T16:00', location: 'Kitchen Hall', capacity: 15, category: 'Culinary', hostId: 4, enrolled: 12}
+            ],
+            participants: [
+                {id: 1, guestId: 2, guestName: 'Nina Mehta', programmeId: 1, programme: 'AI Symposium', seatCode: 'S01', status: 'Taken'},
+                {id: 2, guestId: 3, guestName: 'Aarav Kapoor', programmeId: 1, programme: 'AI Symposium', seatCode: 'S02', status: 'Taken'},
+                {id: 3, guestId: 3, guestName: 'Aarav Kapoor', programmeId: 2, programme: 'Jazz Night', seatCode: 'S01', status: 'Taken'},
+                {id: 4, guestId: 5, guestName: 'Rahul Gupta', programmeId: 2, programme: 'Jazz Night', seatCode: 'S02', status: 'Taken'},
+                {id: 5, guestId: 6, guestName: 'Anita Das', programmeId: 3, programme: 'Digital Marketing Workshop', seatCode: 'S01', status: 'Taken'},
+                {id: 6, guestId: 7, guestName: 'Vikram Patel', programmeId: 3, programme: 'Digital Marketing Workshop', seatCode: 'S02', status: 'Taken'},
+                {id: 7, guestId: 2, guestName: 'Nina Mehta', programmeId: 4, programme: 'Photography Masterclass', seatCode: 'S01', status: 'Taken'}
+            ],
+            passes: [
+                {id: 1, code: 'PRG1-GST1-20250526143022', guestName: 'Nina Mehta', programme: 'AI Symposium', issuedOn: '2025-05-26 14:30:22'},
+                {id: 2, code: 'PRG1-GST2-20250526143045', guestName: 'Aarav Kapoor', programme: 'AI Symposium', issuedOn: '2025-05-26 14:30:45'},
+                {id: 3, code: 'PRG2-GST3-20250526144512', guestName: 'Aarav Kapoor', programme: 'Jazz Night', issuedOn: '2025-05-26 14:45:12'},
+                {id: 4, code: 'PRG2-GST4-20250526144523', guestName: 'Rahul Gupta', programme: 'Jazz Night', issuedOn: '2025-05-26 14:45:23'},
+                {id: 5, code: 'PRG3-GST5-20250526145034', guestName: 'Anita Das', programme: 'Digital Marketing Workshop', issuedOn: '2025-05-26 14:50:34'},
+                {id: 6, code: 'PRG3-GST6-20250526145045', guestName: 'Vikram Patel', programme: 'Digital Marketing Workshop', issuedOn: '2025-05-26 14:50:45'},
+                {id: 7, code: 'PRG4-GST7-20250526150112', guestName: 'Nina Mehta', programme: 'Photography Masterclass', issuedOn: '2025-05-26 15:01:12'}
+            ]
+        };
+
+        let nextIds = {
+            people: 9,
+            programmes: 6,
+            participants: 8,
+            passes: 8
+        };
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Update dropdowns when switching sections
+            updateDropdowns();
+        }
+
+        function updateDropdowns() {
+            // Update host dropdown in programmes section
+            const hostSelect = document.getElementById('programmeHost');
+            if (hostSelect) {
+                hostSelect.innerHTML = '<option value="">Select a host</option>' +
+                    sampleData.people.filter(p => p.role === 'Host').map(host => 
+                        `<option value="${host.id}">${host.name}</option>`
+                    ).join('');
+            }
+
+            // Update guest dropdown in participants section
+            const guestSelect = document.getElementById('participantGuest');
+            if (guestSelect) {
+                guestSelect.innerHTML = '<option value="">Select a guest</option>' +
+                    sampleData.people.filter(p => p.role === 'Guest').map(guest => 
+                        `<option value="${guest.id}">${guest.name}</option>`
+                    ).join('');
+            }
+
+            // Update programme dropdown in participants section
+            const programmeSelect = document.getElementById('participantProgramme');
+            if (programmeSelect) {
+                programmeSelect.innerHTML = '<option value="">Select a programme</option>' +
+                    sampleData.programmes.map(programme => 
+                        `<option value="${programme.id}">${programme.title}</option>`
+                    ).join('');
+            }
+        }
+
+        // Person management functions
+        function addPerson() {
+            const name = document.getElementById('personName').value.trim();
+            const email = document.getElementById('personEmail').value.trim();
+            const role = document.getElementById('personRole').value;
+
+            if (!name || !email) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const newPerson = {
+                id: nextIds.people++,
+                name: name,
+                email: email,
+                role: role
+            };
+
+            sampleData.people.push(newPerson);
+            clearPersonForm();
+            populatePeople();
+            populateStats();
+            updateDropdowns();
+            showNotification('Person added successfully!');
+        }
+
+        function clearPersonForm() {
+            document.getElementById('personName').value = '';
+            document.getElementById('personEmail').value = '';
+            document.getElementById('personRole').value = 'Guest';
+        }
+
+        function deletePerson(id) {
+            if (confirm('Are you sure you want to delete this person?')) {
+                sampleData.people = sampleData.people.filter(p => p.id !== id);
+                populatePeople();
+                populateStats();
+                updateDropdowns();
+                showNotification('Person deleted successfully!');
+            }
+        }
+
+        function clearAllPeople() {
+            if (confirm('Are you sure you want to clear all people?')) {
+                sampleData.people = [];
+                populatePeople();
+                populateStats();
+                updateDropdowns();
+                showNotification('All people cleared!');
+            }
+        }
+
+        function generateSamplePeople() {
+            const samplePeople = [
+                {id: nextIds.people++, name: 'Alex Johnson', email: 'alex@example.com', role: 'Guest'},
+                {id: nextIds.people++, name: 'Sarah Wilson', email: 'sarah@host.com', role: 'Host'},
+                {id: nextIds.people++, name: 'Mike Brown', email: 'mike@guest.com', role: 'Guest'}
+            ];
+            
+            sampleData.people.push(...samplePeople);
+            populatePeople();
+            populateStats();
+            updateDropdowns();
+            showNotification('Sample people generated!');
+        }
+
+        // Programme management functions
+        function addProgramme() {
+            const title = document.getElementById('programmeTitle').value.trim();
+            const schedule = document.getElementById('programmeSchedule').value;
+            const location = document.getElementById('programmeLocation').value.trim();
+            const capacity = parseInt(document.getElementById('programmeCapacity').value);
+            const category = document.getElementById('programmeCategory').value;
+            const hostId = parseInt(document.getElementById('programmeHost').value);
+
+            if (!title || !schedule || !location || !capacity || !hostId) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const newProgramme = {
+                id: nextIds.programmes++,
+                title: title,
+                schedule: schedule,
+                location: location,
+                capacity: capacity,
+                category: category,
+                hostId: hostId,
+                enrolled: 0
+            };
+
+            sampleData.programmes.push(newProgramme);
+            clearProgrammeForm();
+            populateProgrammes();
+            populateStats();
+            populateDashboard();
+            updateDropdowns();
+            showNotification('Programme added successfully!');
+        }
+
+        function clearProgrammeForm() {
+            document.getElementById('programmeTitle').value = '';
+            document.getElementById('programmeSchedule').value = '';
+            document.getElementById('programmeLocation').value = '';
+            document.getElementById('programmeCapacity').value = '';
+            document.getElementById('programmeCategory').value = 'Tech';
+            document.getElementById('programmeHost').value = '';
+        }
+
+        function deleteProgramme(id) {
+            if (confirm('Are you sure you want to delete this programme?')) {
+                sampleData.programmes = sampleData.programmes.filter(p => p.id !== id);
+                // Also remove related participants
+                sampleData.participants = sampleData.participants.filter(p => p.programmeId !== id);
+                populateProgrammes();
+                populateParticipants();
+                populateStats();
+                populateDashboard();
+                updateDropdowns();
+                showNotification('Programme deleted successfully!');
+            }
+        }
+
+        function clearAllProgrammes() {
+            if (confirm('Are you sure you want to clear all programmes?')) {
+                sampleData.programmes = [];
+                sampleData.participants = [];
+                populateProgrammes();
+                populateParticipants();
+                populateStats();
+                populateDashboard();
+                updateDropdowns();
+                showNotification('All programmes cleared!');
+                }
+        }
+
+        function generateSampleProgrammes() {
+            const sampleProgrammes = [
+                {id: nextIds.programmes++, title: 'Web Development Bootcamp', schedule: '2025-08-04T10:00', location: 'Lab 1', capacity: 40, category: 'Tech', hostId: 1, enrolled: 0},
+                {id: nextIds.programmes++, title: 'Classical Music Evening', schedule: '2025-08-05T19:00', location: 'Concert Hall', capacity: 100, category: 'Music', hostId: 4, enrolled: 0},
+                {id: nextIds.programmes++, title: 'Startup Pitch Competition', schedule: '2025-08-06T14:00', location: 'Main Hall', capacity: 200, category: 'Business', hostId: 8, enrolled: 0}
+            ];
+            
+            sampleData.programmes.push(...sampleProgrammes);
+            populateProgrammes();
+            populateStats();
+            populateDashboard();
+            updateDropdowns();
+            showNotification('Sample programmes generated!');
+        }
+
+        // Participant management functions
+        function addParticipant() {
+            const guestId = parseInt(document.getElementById('participantGuest').value);
+            const programmeId = parseInt(document.getElementById('participantProgramme').value);
+            const seatCode = document.getElementById('participantSeat').value.trim();
+
+            if (!guestId || !programmeId || !seatCode) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Check if seat is already taken for this programme
+            const existingSeat = sampleData.participants.find(p => 
+                p.programmeId === programmeId && p.seatCode === seatCode
+            );
+            
+            if (existingSeat) {
+                alert('This seat is already taken for this programme');
+                return;
+            }
+
+            // Check programme capacity
+            const programme = sampleData.programmes.find(p => p.id === programmeId);
+            const currentEnrolled = sampleData.participants.filter(p => p.programmeId === programmeId).length;
+            
+            if (currentEnrolled >= programme.capacity) {
+                alert('Programme is at full capacity');
+                return;
+            }
+
+            const guest = sampleData.people.find(p => p.id === guestId);
+            
+            const newParticipant = {
+                id: nextIds.participants++,
+                guestId: guestId,
+                guestName: guest.name,
+                programmeId: programmeId,
+                programme: programme.title,
+                seatCode: seatCode,
+                status: 'Taken'
+            };
+
+            sampleData.participants.push(newParticipant);
+            
+            // Update programme enrollment
+            programme.enrolled = currentEnrolled + 1;
+            
+            clearParticipantForm();
+            populateParticipants();
+            populateProgrammes();
+            populateStats();
+            populateDashboard();
+            generateSeatAllocations();
+            showNotification('Participant added successfully!');
+        }
+
+        function clearParticipantForm() {
+            document.getElementById('participantGuest').value = '';
+            document.getElementById('participantProgramme').value = '';
+            document.getElementById('participantSeat').value = '';
+        }
+
+        function deleteParticipant(id) {
+            if (confirm('Are you sure you want to delete this participant?')) {
+                const participant = sampleData.participants.find(p => p.id === id);
+                const programme = sampleData.programmes.find(p => p.id === participant.programmeId);
+                
+                sampleData.participants = sampleData.participants.filter(p => p.id !== id);
+                
+                // Update programme enrollment
+                if (programme) {
+                    programme.enrolled = Math.max(0, programme.enrolled - 1);
+                }
+                
+                populateParticipants();
+                populateProgrammes();
+                populateStats();
+                populateDashboard();
+                generateSeatAllocations();
+                showNotification('Participant deleted successfully!');
+            }
+        }
+
+        function clearAllParticipants() {
+            if (confirm('Are you sure you want to clear all participants?')) {
+                sampleData.participants = [];
+                // Reset programme enrollments
+                sampleData.programmes.forEach(p => p.enrolled = 0);
+                populateParticipants();
+                populateProgrammes();
+                populateStats();
+                populateDashboard();
+                generateSeatAllocations();
+                showNotification('All participants cleared!');
+            }
+        }
+
+        function generateSampleParticipants() {
+            const availableGuests = sampleData.people.filter(p => p.role === 'Guest');
+            const availableProgrammes = sampleData.programmes;
+            
+            if (availableGuests.length === 0 || availableProgrammes.length === 0) {
+                alert('Please add guests and programmes first');
+                return;
+            }
+
+            let seatCounter = 1;
+            availableProgrammes.forEach(programme => {
+                const numParticipants = Math.min(3, availableGuests.length, programme.capacity - programme.enrolled);
+                
+                for (let i = 0; i < numParticipants && i < availableGuests.length; i++) {
+                    const guest = availableGuests[i];
+                    const seatCode = `S${String(seatCounter++).padStart(2, '0')}`;
+                    
+                    const newParticipant = {
+                        id: nextIds.participants++,
+                        guestId: guest.id,
+                        guestName: guest.name,
+                        programmeId: programme.id,
+                        programme: programme.title,
+                        seatCode: seatCode,
+                        status: 'Taken'
+                    };
+                    
+                    sampleData.participants.push(newParticipant);
+                    programme.enrolled++;
+                }
+            });
+            
+            populateParticipants();
+            populateProgrammes();
+            populateStats();
+            populateDashboard();
+            generateSeatAllocations();
+            showNotification('Sample participants generated!');
+        }
+
+        // Pass management functions
+        function generatePassesFromParticipants() {
+            sampleData.passes = [];
+            const now = new Date();
+            const timestamp = now.toISOString().replace(/[-T:]/g, '').slice(0, 14);
+            
+            sampleData.participants.forEach(participant => {
+                const passCode = `PRG${participant.programmeId}-GST${participant.guestId}-${timestamp}${participant.id}`;
+                const issuedOn = now.toLocaleString();
+                
+                const newPass = {
+                    id: nextIds.passes++,
+                    code: passCode,
+                    guestName: participant.guestName,
+                    programme: participant.programme,
+                    issuedOn: issuedOn
+                };
+                
+                sampleData.passes.push(newPass);
+            });
+            
+            populatePasses();
+            populateStats();
+            showNotification('Passes generated for all participants!');
+        }
+
+        function deletePass(id) {
+            if (confirm('Are you sure you want to delete this pass?')) {
+                sampleData.passes = sampleData.passes.filter(p => p.id !== id);
+                populatePasses();
+                populateStats();
+                showNotification('Pass deleted successfully!');
+            }
+        }
+
+        function clearAllPasses() {
+            if (confirm('Are you sure you want to clear all passes?')) {
+                sampleData.passes = [];
+                populatePasses();
+                populateStats();
+                showNotification('All passes cleared!');
+            }
+        }
+
+        // Seat allocation functions
+        function generateSeatAllocations() {
+            const allocations = [];
+            let allocationId = 1;
+            
+            sampleData.programmes.forEach(programme => {
+                const programmeParticipants = sampleData.participants.filter(p => p.programmeId === programme.id);
+                const usedSeats = programmeParticipants.map(p => p.seatCode);
+                
+                // Add taken seats
+                programmeParticipants.forEach(participant => {
+                    allocations.push({
+                        id: allocationId++,
+                        programmeId: programme.id,
+                        programme: programme.title,
+                        seatCode: participant.seatCode,
+                        status: 'Taken',
+                        assignedTo: participant.guestName
+                    });
+                });
+                
+                // Add free seats up to capacity
+                const freeSeatsNeeded = programme.capacity - programmeParticipants.length;
+                for (let i = 1; i <= freeSeatsNeeded; i++) {
+                    let seatCode = `S${String(programmeParticipants.length + i).padStart(2, '0')}`;
+                    
+                    // Ensure seat code is unique
+                    while (usedSeats.includes(seatCode)) {
+                        seatCode = `S${String(Math.floor(Math.random() * 99) + 1).padStart(2, '0')}`;
+                    }
+                    
+                    allocations.push({
+                        id: allocationId++,
+                        programmeId: programme.id,
+                        programme: programme.title,
+                        seatCode: seatCode,
+                        status: 'Free',
+                        assignedTo: '-'
+                    });
+                }
+            });
+            
+            sampleData.allocations = allocations;
+            populateAllocations();
+        }
+
+        function refreshAllocations() {
+            generateSeatAllocations();
+            showNotification('Seat allocations refreshed!');
+        }
+
+        function autoAllocateSeats() {
+            // This would implement auto-allocation logic
+            showNotification('Auto-allocation feature coming soon!');
+        }
+
+        // Population functions
+        function populateStats() {
+            const totalPeople = sampleData.people.length;
+            const totalHosts = sampleData.people.filter(p => p.role === 'Host').length;
+            const totalGuests = sampleData.people.filter(p => p.role === 'Guest').length;
+            const totalProgrammes = sampleData.programmes.length;
+            const totalParticipants = sampleData.participants.length;
+            const totalPasses = sampleData.passes.length;
+            
+            const statsContainer = document.getElementById('statsContainer');
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${totalPeople}</div>
+                    <div class="stat-label">Total People</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalHosts}</div>
+                    <div class="stat-label">Hosts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalGuests}</div>
+                    <div class="stat-label">Guests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalProgrammes}</div>
+                    <div class="stat-label">Programmes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalParticipants}</div>
+                    <div class="stat-label">Participants</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalPasses}</div>
+                    <div class="stat-label">Passes Issued</div>
+                </div>
+            `;
+        }
+
+        function populateDashboard() {
+            const programmeCards = document.getElementById('programmeCards');
+            programmeCards.innerHTML = sampleData.programmes.map(programme => {
+                const host = sampleData.people.find(p => p.id === programme.hostId);
+                const occupancyPercentage = (programme.enrolled / programme.capacity) * 100;
+                
+                return `
+                    <div class="programme-card">
+                        <div class="programme-title">${programme.title}</div>
+                        <div class="programme-details">
+                            <strong>📅 Schedule:</strong> ${new Date(programme.schedule).toLocaleString()}<br>
+                            <strong>📍 Location:</strong> ${programme.location}<br>
+                            <strong>👤 Host:</strong> ${host ? host.name : 'Unassigned'}<br>
+                            <strong>🏷️ Category:</strong> ${programme.category}<br>
+                            <strong>👥 Enrolled:</strong> ${programme.enrolled}/${programme.capacity}
+                        </div>
+                        <div class="capacity-bar">
+                            <div class="capacity-fill" style="width: ${occupancyPercentage}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function populatePeople() {
+            const peopleTable = document.getElementById('peopleTable');
+            peopleTable.innerHTML = sampleData.people.map(person => `
+                <tr>
+                    <td>${person.id}</td>
+                    <td>${person.name}</td>
+                    <td>${person.email}</td>
+                    <td><span class="badge ${person.role.toLowerCase()}">${person.role}</span></td>
+                    <td><button class="delete-btn" onclick="deletePerson(${person.id})">Delete</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function populateProgrammes() {
+            const programmesTable = document.getElementById('programmesTable');
+            programmesTable.innerHTML = sampleData.programmes.map(programme => {
+                const host = sampleData.people.find(p => p.id === programme.hostId);
+                const availableSeats = programme.capacity - programme.enrolled;
+                
+                return `
+                    <tr>
+                        <td>${programme.id}</td>
+                        <td>${programme.title}</td>
+                        <td>${new Date(programme.schedule).toLocaleString()}</td>
+                        <td>${programme.location}</td>
+                        <td>${programme.capacity}</td>
+                        <td>${programme.category}</td>
+                        <td>${host ? host.name : 'Unassigned'}</td>
+                        <td>${availableSeats}</td>
+                        <td><button class="delete-btn" onclick="deleteProgramme(${programme.id})">Delete</button></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function populateParticipants() {
+            const participantsTable = document.getElementById('participantsTable');
+            participantsTable.innerHTML = sampleData.participants.map(participant => `
+                <tr>
+                    <td>${participant.id}</td>
+                    <td>${participant.guestName}</td>
+                    <td>${participant.programme}</td>
+                    <td>${participant.seatCode}</td>
+                    <td><span class="badge ${participant.status.toLowerCase()}">${participant.status}</span></td>
+                    <td><button class="delete-btn" onclick="deleteParticipant(${participant.id})">Delete</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function populatePasses() {
+            const passesTable = document.getElementById('passesTable');
+            passesTable.innerHTML = sampleData.passes.map(pass => `
+                <tr>
+                    <td>${pass.id}</td>
+                    <td>${pass.code}</td>
+                    <td>${pass.guestName}</td>
+                    <td>${pass.programme}</td>
+                    <td>${pass.issuedOn}</td>
+                    <td><button class="delete-btn" onclick="deletePass(${pass.id})">Delete</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function populateAllocations() {
+            const allocationsTable = document.getElementById('allocationsTable');
+            if (sampleData.allocations) {
+                allocationsTable.innerHTML = sampleData.allocations.map(allocation => `
+                    <tr>
+                        <td>${allocation.id}</td>
+                        <td>${allocation.programme}</td>
+                        <td>${allocation.seatCode}</td>
+                        <td><span class="badge ${allocation.status.toLowerCase()}">${allocation.status}</span></td>
+                        <td>${allocation.assignedTo}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Initialize the application
+        function initializeApp() {
+            populateStats();
+            populateDashboard();
+            populatePeople();
+            populateProgrammes();
+            populateParticipants();
+            populatePasses();
+            generateSeatAllocations();
+            updateDropdowns();
+        }
+
+        // Run initialization when the page loads
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>
